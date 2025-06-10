@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardViewDispositivo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardElevation="6dp"
+    app:cardBackgroundColor="@color/azul_medio"
+    app:cardCornerRadius="12dp"
+    app:strokeColor="@color/white"
+    app:strokeWidth="1dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Nombre del dispositivo -->
+        <TextView
+            android:id="@+id/tvNombreDispositivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nombre del Dispositivo"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"/>
+
+        <!-- Ubicación del dispositivo -->
+        <TextView
+            android:id="@+id/tvUbicacionDispositivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Ubicación del dispositivo"
+            android:textSize="14sp"
+            android:textColor="@color/white"/>
+
+        <!-- Espacio entre texto y botón -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="16dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditar"
+                android:contentDescription="Editar"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/amarillo"
+                app:icon="@drawable/editar"
+                app:iconSize="25dp"
+                app:cornerRadius="8dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"/>
+
+        <!-- Botón eliminar -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEliminar"
+                android:contentDescription="Eliminar"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/delete"
+                app:iconSize="25dp"
+                app:iconTint="@color/white"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/red"
+                app:cornerRadius="8dp"
+                android:layout_gravity="end"
+                android:focusable="false"
+                android:focusableInTouchMode="false"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+
+
+
+

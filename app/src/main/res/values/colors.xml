@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="orange">#EC8305</color>
+    <color name="green">#4CAF50</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="rojo_peligro">#F44336</color>
+    <color name="amarillo_moderado">#FFEB3B</color>
+    <color name="light_blue">#87CEEB</color>
+    <color name="teal_200">#80CBC4</color>
+    <color name="gray">#808080</color>
+    <color name="red">#F44336</color>
+    <color name="colorPrimary">#6200EE</color> <!-- Ejemplo de color primario -->
+    <color name="colorOnPrimary">#FFFFFF</color> <!-- Color de texto o íconos sobre el color primario -->
+    <color name="colorDivider">#BDBDBD</color> <!-- Color para el divisor -->
+    <color name="colorSurface">#FFFFFF</color> <!-- Fondo de superficies -->
+    <color name="colorBackground">#F5F5F5</color> <!-- Color de fondo de la actividad -->
+    <color name="colorError">#B00020</color>
+    <color name="navy_blue">#001F3F</color>
+    <color name="azul_medio">#4682B4</color>
+    <color name="azulito">#024CAA</color>
+    <color name="amarillo">#FFA000</color>
+
+</resources>
