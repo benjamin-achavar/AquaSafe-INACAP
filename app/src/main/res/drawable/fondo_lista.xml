@@ -1,0 +1,22 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Sombra difusa -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#33000000"/> <!-- Sombra negra con transparencia -->
+            <corners android:radius="16dp"/>
+        </shape>
+    </item>
+
+    <!-- Fondo degradado del contenedor -->
+    <item android:top="4dp" android:left="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#FFFFFFFF"
+                android:endColor="#FFEEEEEE"
+                android:angle="270"/>
+            <corners android:radius="16dp"/>
+        </shape>
+    </item>
+
+</layer-list>

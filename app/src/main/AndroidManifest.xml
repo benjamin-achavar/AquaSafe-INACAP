@@ -2,7 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ✅ Permisos deben ir aquí, fuera del <application> -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+
+
     <application
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -13,21 +29,41 @@
         android:theme="@style/Theme.AquaSafe"
         tools:targetApi="31">
 
+
+        <!-- ✅ Clave de API de Google Maps se mantiene dentro del application -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCS4O04hMZW1dJABL5Dgrwqo4eZP7l6sYw" />
+
         <activity
             android:name=".AgregarDispositivoActivity"
             android:exported="false" />
 
-        <activity android:name=".SplashActivity"
+        <activity
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".LoginActivity" />
 
+        <activity android:name=".LoginActivity" />
         <activity android:name=".DispositivoActivity" />
         <activity android:name=".DetalleDispositivoActivity" />
+        <activity android:name=".DashboardActivity" />
+        <activity android:name=".ConfirmacionCorreoActivity" />
+        <activity android:name=".HistorialMedicionesActivity" android:exported="false"/>
+        <activity android:name=".PairEsp32Activity" />
+        <activity android:name=".AdminClientesActivity" />
+        <activity android:name=".AdminDetalleClienteActivity" />
+        <activity android:name=".AdminMapaSensoresActivity" />
+        <activity android:name=".AdminGraficoDispositivoActivity" />
+
+
+
+
+
     </application>
 
 </manifest>

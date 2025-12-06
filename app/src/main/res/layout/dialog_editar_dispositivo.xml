@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <EditText
+        android:id="@+id/inputNombreEditar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre del dispositivo"
+        android:inputType="textCapWords"
+        android:textColor="@android:color/black"
+        android:textColorHint="#777" />
+
+    <EditText
+        android:id="@+id/inputUbicacionEditar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ubicación del dispositivo"
+        android:layout_marginTop="8dp"
+        android:inputType="textCapWords"
+        android:textColor="@android:color/black"
+        android:textColorHint="#777" />
+
+</LinearLayout>

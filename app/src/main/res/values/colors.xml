@@ -20,5 +20,20 @@
     <color name="azul_medio">#4682B4</color>
     <color name="azulito">#024CAA</color>
     <color name="amarillo">#FFA000</color>
-
+    <color name="azul_claro">#64B5F6</color>
+    <color name="azul_oscuro">#0D47A1</color>
+    <color name="verde_agua">#00C853</color>
+    <color name="rojo_alarma">#D32F2F</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="gris_suave">#E0E0E0</color>
+    <color name="negro">#000000</color>
+    <color name="gris_claro">#F2F2F2</color>
+    <color name="cian_agua">#00BFA6</color>
+    <color name="blanco_suave">#F4F9F9</color>
+    <color name="gris_texto">#B0BEC5</color>
+    <color name="verde_alerta">#00E676</color>
+    <color name="rojo_alerta">#FF5252</color>
+    <color name="amarillo_alerta">#FFEB3B</color>
+    <color name="fondo_gradiente_inicio">#1B3A57</color>
+    <color name="fondo_gradiente_fin">#0D1B2A</color>
 </resources>

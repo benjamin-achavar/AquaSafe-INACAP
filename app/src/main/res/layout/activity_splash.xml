@@ -4,12 +4,47 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@color/azulito">
+    android:background="#1E3A5F"
+    android:padding="24dp">
 
-    <ImageView
-        android:id="@+id/logoImageView"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:src="@drawable/logoaquasafe"/>
+    <!-- Contenedor del logo -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginBottom="32dp">
+
+        <ImageView
+            android:id="@+id/logoImageView"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/logoaquasafe"
+            android:contentDescription="Logo AquaSafe"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center" />
+    </LinearLayout>
+
+    <!-- Texto Developed By -->
+    <TextView
+        android:id="@+id/developedText1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-smallcaps"
+        android:text="Developed by"
+        android:textAlignment="center"
+        android:textColor="#BFDFFF"
+        android:textSize="14sp"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/developedText2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-smallcaps"
+        android:text="Benjamin Arriagada y Jorge Castro"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"/>
 </LinearLayout>
 

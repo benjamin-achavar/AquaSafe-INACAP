@@ -1,82 +1,122 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="16dp"
-    tools:context=".LoginActivity"
-    android:background="@color/azulito">
+    android:background="#1E3A5F"
+    android:padding="24dp"
+    tools:context=".LoginActivity">
 
-    <!-- Imagen del logo -->
-    <ImageView
-        android:id="@+id/logoImageView"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
-        android:src="@drawable/logoaquasafe" />
-
-    <!-- Campo de nombre de usuario -->
-    <com.google.android.material.textfield.TextInputLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre de usuario"
-        app:hintTextColor="@color/white"
-        app:boxStrokeColor="@color/light_blue"
-        android:layout_gravity="center"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white">
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etNombreUsuario"
+        <!-- Título -->
+        <TextView
+            android:id="@+id/textView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="text"
-            android:textColor="@color/white"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:text="Bienvenido a AquaSafe"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:paddingBottom="16dp"/>
 
-    <!-- Campo de contraseña -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Contraseña"
-        android:layout_marginTop="16dp"
-        app:hintTextColor="@color/white"
-        app:boxStrokeColor="@color/light_blue"
-        android:layout_gravity="center"
-        android:textColorHint="@color/white"
-        android:textColor="@color/white">
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/logoImageView"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:src="@drawable/logoaquasafe"
+            android:contentDescription="Logo AquaSafe"
+            android:layout_marginBottom="24dp"/>
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etContrasena"
+        <!-- Campo de nombre de usuario -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPassword"
-            android:textColor="@color/white"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:hint="Nombre de usuario"
+            app:boxStrokeColor="#3A6EA5"
+            app:hintTextColor="#BFDFFF"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@android:color/transparent"
+            app:endIconMode="clear_text">
 
-    <!-- Botón de iniciar sesión -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnIniciarSesion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Iniciar Sesión"
-        android:layout_marginTop="16dp"
-        app:backgroundTint="@color/green"
-        style="@style/Widget.MaterialComponents.Button"/>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNombreUsuario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#BFDFFF"
+                android:fontFamily="sans-serif-medium"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Botón de crear cuenta -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnCrearCuenta"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Crear Cuenta"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/white"
-        app:backgroundTint="@color/navy_blue"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        <!-- Campo de contraseña -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Contraseña"
+            app:boxStrokeColor="#3A6EA5"
+            app:hintTextColor="#BFDFFF"
+            android:layout_marginBottom="24dp"
+            app:endIconMode="password_toggle">
 
-</LinearLayout>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#BFDFFF"
+                android:fontFamily="sans-serif-medium"
+                android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Botón de iniciar sesión -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIniciarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Iniciar Sesión"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium"
+            android:backgroundTint="#0F72BA"
+            app:cornerRadius="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="4dp"
+            android:stateListAnimator="@null"/>
+
+        <!-- Botón de crear cuenta -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrearCuenta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Crear Cuenta"
+            android:textColor="#BFDFFF"
+            android:fontFamily="sans-serif-medium"
+            android:backgroundTint="#3A6EA5"
+            app:cornerRadius="12dp"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"/>
+
+        <TextView
+            android:id="@+id/tvOlvidoContrasena"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Olvidaste tu contraseña?"
+            android:textColor="@color/light_blue"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </LinearLayout>
+
+</ScrollView>
 

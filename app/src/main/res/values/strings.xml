@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">AquaSafe</string>
+    <string name="nav_open">Abrir menú</string>
+    <string name="nav_close">Cerrar menú</string>
+
 </resources>

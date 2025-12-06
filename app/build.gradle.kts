@@ -49,9 +49,15 @@ dependencies {
 
     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
     implementation("com.google.firebase:firebase-analytics")
-    implementation("com.google.firebase:firebase-auth:21.1.0")
-    implementation("com.google.firebase:firebase-database:20.0.5")
+    implementation("com.google.firebase:firebase-auth:22.3.0")
+    implementation("com.google.firebase:firebase-database:20.3.0")
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
 
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+    implementation("com.airbnb.android:lottie:6.0.0")
+    implementation("com.android.volley:volley:1.2.1")
 
 }
+
 

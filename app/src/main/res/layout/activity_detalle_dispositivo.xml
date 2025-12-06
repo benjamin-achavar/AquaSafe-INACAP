@@ -1,133 +1,180 @@
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="@color/azulito">
+    android:background="@color/navy_blue"
+    android:padding="16dp"
+    tools:context=".DetalleDispositivoActivity">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnInfo"
-        android:contentDescription="Info"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:backgroundTint="@color/green"
-        app:icon="@drawable/info"
-        app:iconSize="30dp"
-        app:iconGravity="textStart"
-        app:iconPadding="0dp"
-        app:cornerRadius="25dp"
-        android:layout_gravity="end"
-        app:rippleColor="@color/white"
-        tools:ignore="HardcodedText" />
-
-    <TextView
-        android:id="@+id/tvNombre"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:layout_gravity="center"
-        android:textSize="24sp"
-        android:textColor="@color/white"
-        android:paddingBottom="8dp" />
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvUbicacion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/white"
-        android:textAlignment="center"
-        android:paddingBottom="16dp" />
+        <!-- Botón de información flotante -->
 
-    <!-- Contenedor para las mediciones -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/navy_blue"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp">
+        <!-- Nombre del dispositivo -->
 
-        <LinearLayout
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInfo"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="Info"
+            android:elevation="6dp"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            app:backgroundTint="#0F72BA"
+            app:cornerRadius="25dp"
+            app:icon="@drawable/info"
+            app:iconSize="20dp"
+            app:rippleColor="#BFDFFF" />
+
+        <TextView
+            android:id="@+id/tvNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:orientation="vertical">
+            android:text="Nombre del Dispositivo"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"/>
 
-            <TextView
-                android:id="@+id/tvPh"
+        <!-- Ubicación -->
+        <TextView
+            android:id="@+id/tvUbicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ubicación del dispositivo"
+            android:textAlignment="center"
+            android:textColor="#BFDFFF"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:paddingBottom="16dp"/>
+
+        <!-- Card de mediciones -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardElevation="6dp"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="#0F4C81">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingTop="8dp"
-                android:textColor="?android:attr/textColorPrimary" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvTurbidez"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="8dp"
-                android:textColor="?android:attr/textColorPrimary" />
+                <TextView
+                    android:id="@+id/tvPh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingTop="4dp"/>
 
-            <TextView
-                android:id="@+id/tvConductividad"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="8dp"
-                android:textColor="?android:attr/textColorPrimary" />
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                <TextView
+                    android:id="@+id/tvTurbidez"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingTop="4dp"/>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/colorDivider"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp" />
+                <TextView
+                    android:id="@+id/tvConductividad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingTop="4dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-    <!-- TextViews para análisis -->
-    <TextView
-        android:id="@+id/phAnalysisTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:textColor="@color/white" />
+        <!-- TextViews para análisis -->
+        <TextView
+            android:id="@+id/phAnalysisTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingTop="4dp"
+            android:fontFamily="sans-serif"/>
 
-    <TextView
-        android:id="@+id/turbidityAnalysisTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:textColor="@color/white" />
+        <TextView
+            android:id="@+id/turbidityAnalysisTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingTop="4dp"
+            android:fontFamily="sans-serif"/>
 
-    <TextView
-        android:id="@+id/conductivityAnalysisTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:textColor="@color/white" />
+        <TextView
+            android:id="@+id/conductivityAnalysisTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingTop="4dp"
+            android:fontFamily="sans-serif"/>
 
-    <TextView
-        android:id="@+id/generalWaterQualityTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="16dp"
-        android:textStyle="bold"
-        android:textSize="24sp"
-        android:textAlignment="center"
-        android:textColor="@color/white" />
+        <TextView
+            android:id="@+id/generalWaterQualityTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:paddingTop="12dp"
+            android:fontFamily="sans-serif-medium"/>
 
-    <!-- ImageView para mostrar la calidad del agua -->
-    <ImageView
-        android:id="@+id/imageWaterQuality"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="16dp"/>
+        <!-- Fragmento del mapa -->
+        <fragment
+            android:id="@+id/mapFragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"/>
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tu sensor se encuentra aquí"
+            android:textAlignment="center"
+            android:textColor="#BFDFFF"
+            android:textStyle="bold"
+            android:paddingBottom="16dp"
+            android:fontFamily="sans-serif-medium"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver historial de mediciones"
+            android:textColor="@android:color/white"
+            app:backgroundTint="@color/azul_medio"
+            android:layout_marginTop="16dp"/>
+
+
+    </LinearLayout>
+</ScrollView>
+
 
 
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Para desarrollo: permitir HTTP en LAN (ESP32) -->
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>
