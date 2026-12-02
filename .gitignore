@@ -1,15 +1,25 @@
+# Gradle & Build
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.gradle/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Configuración local y secretos (no versionar)
 local.properties
+/local.properties
+app/google-services.json
+*.jks
+*.keystore
+
+# IDEs (Android Studio / IntelliJ / Visual Studio / VS Code)
+.idea/
+.vs/
+.vscode/
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+desktop.ini
