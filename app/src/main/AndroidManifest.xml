@@ -2,19 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ✅ Permisos deben ir aquí, fuera del <application> -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
-
-    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
     <application
         android:usesCleartextTraffic="true"
@@ -29,11 +25,10 @@
         android:theme="@style/Theme.AquaSafe"
         tools:targetApi="31">
 
-
-        <!-- ✅ Clave de API de Google Maps se mantiene dentro del application -->
+        <!-- Clave de API inyectada desde local.properties via manifestPlaceholders -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCS4O04hMZW1dJABL5Dgrwqo4eZP7l6sYw" />
+            android:value="${MAPS_API_KEY}" />
 
         <activity
             android:name=".AgregarDispositivoActivity"
@@ -53,16 +48,14 @@
         <activity android:name=".DetalleDispositivoActivity" />
         <activity android:name=".DashboardActivity" />
         <activity android:name=".ConfirmacionCorreoActivity" />
-        <activity android:name=".HistorialMedicionesActivity" android:exported="false"/>
+        <activity
+            android:name=".HistorialMedicionesActivity"
+            android:exported="false" />
         <activity android:name=".PairEsp32Activity" />
         <activity android:name=".AdminClientesActivity" />
         <activity android:name=".AdminDetalleClienteActivity" />
         <activity android:name=".AdminMapaSensoresActivity" />
         <activity android:name=".AdminGraficoDispositivoActivity" />
-
-
-
-
 
     </application>
 

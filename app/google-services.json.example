@@ -1,14 +1,14 @@
 {
   "project_info": {
-    "project_number": "1019536493696",
-    "firebase_url": "https://aquasafe-dafde-default-rtdb.firebaseio.com",
-    "project_id": "aquasafe-dafde",
-    "storage_bucket": "aquasafe-dafde.firebasestorage.app"
+    "project_number": "000000000000",
+    "firebase_url": "https://TU-PROYECTO-default-rtdb.firebaseio.com",
+    "project_id": "YOUR_PROJECT_ID",
+    "storage_bucket": "YOUR_PROJECT_ID.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1019536493696:android:2efca1d42c46724b86ea65",
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
         "android_client_info": {
           "package_name": "com.example.aquasafe"
         }
@@ -16,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD4nHmfTXdhMyGPZon6S7h_1I3WwV1P4YE"
+          "current_key": "YOUR_FIREBASE_ANDROID_API_KEY"
         }
       ],
       "services": {
