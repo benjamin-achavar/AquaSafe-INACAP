@@ -1,207 +1,213 @@
 # AquaSafe 💧
 
-Proyecto de título — Ingeniería en Informática (INACAP)
+[![Android](https://img.shields.io/badge/Android-API%2024--34-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
+[![Java](https://img.shields.io/badge/Java-11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20RTDB-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![ESP32](https://img.shields.io/badge/IoT-ESP32%20%2F%20ESP8266-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Google Maps](https://img.shields.io/badge/Google%20Maps-SDK-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)](https://developers.google.com/maps)
+[![MPAndroidChart](https://img.shields.io/badge/Charts-MPAndroidChart-2196F3?style=for-the-badge)](#módulos-implementados-en-la-app)
+[![License: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 
-Aplicación móvil Android para monitorear la calidad del agua en tiempo real mediante sensores IoT (ESP32/ESP8266) y Firebase Realtime Database.
-
----
-
-## 🗂️ Tabla de contenidos
-
-1. [Introducción](#1-introducción)
-2. [Definición del problema](#2-definición-del-problema)
-3. [Objetivo](#3-objetivo)
-4. [Descripción del sistema](#4-descripción-del-sistema-a-desarrollar)
-5. [Arquitectura y tecnologías](#5-arquitectura-y-tecnologías)
-6. [Funcionalidades principales](#6-funcionalidades-principales)
-7. [Prototipos](#7-prototipos)
-8. [Diseño Material Design](#8-diseño-en-material-design)
-9. [Implementación base de datos en tiempo real](#9-implementación-de-base-de-datos-en-tiempo-real)
-10. [Vista esquemática Arduino](#10-vista-esquemática-de-herramientas-de-arduino)
-11. [Buenas prácticas y seguridad](#11-buenas-prácticas-y-seguridad)
-12. [Flujo de desarrollo y pruebas](#12-flujo-de-desarrollo-y-pruebas)
-13. [Requerimientos y configuración](#13-requerimientos-y-configuración)
-14. [Roadmap sugerido](#14-roadmap-sugerido)
-15. [Autor](#15-autor)
+**Proyecto de Título — Ingeniería en Informática (INACAP)**  
+Aplicación móvil Android desarrollada en **Java** para el monitoreo en tiempo real de la calidad del agua mediante sensores **IoT (ESP32 / ESP8266)**, **Firebase Realtime Database**, alertas inteligentes, geolocalización con **Google Maps** y panel administrativo.
 
 ---
 
-## 1. 📖 Introducción
+## Tabla de Contenidos
 
-En Chile, el acceso al agua potable ha sido un desafío creciente. Esta crisis se agrava por el cambio climático, la sobreexplotación y la falta de infraestructura. Este proyecto propone una app móvil conectada a sensores Arduino/IoT para medir parámetros como **pH**, **turbidez**, **nivel de agua** y **conductividad**, permitiendo el monitoreo en tiempo real.
+- [Introducción](#introducción)
+- [Definición del Problema y Objetivos](#definición-del-problema-y-objetivos)
+- [Módulos Implementados en la App](#módulos-implementados-en-la-app)
+- [Arquitectura y Tecnologías](#arquitectura-y-tecnologías)
+- [Modelado y Controladores](#modelado-y-controladores)
+- [Prototipos y Diseño Material Design](#prototipos-y-diseño-material-design)
+- [Base de Datos en Tiempo Real y Hardware IoT](#base-de-datos-en-tiempo-real-y-hardware-iot)
+- [Estructura del Proyecto](#estructura-del-proyecto)
+- [Configuración Segura y Ejecución](#configuración-segura-y-ejecución)
+- [Buenas Prácticas y Roadmap](#buenas-prácticas-y-roadmap)
+- [Autores y Licencia](#autores-y-licencia)
 
-## 2. ⚠️ Definición del problema
+---
 
-La escasez de agua potable y la falta de monitoreo accesible genera problemas de salud y deficiencias en procesos de potabilización. Se necesita una herramienta para control y recomendaciones en tiempo real, con telemetría confiable y alertas oportunas.
+## Introducción
 
-## 3. 🎯 Objetivo
+En Chile, el acceso y control de la calidad del agua potable representa un desafío creciente debido al cambio climático, la sobreexplotación hídrica y las brechas de monitoreo continuo. **AquaSafe** propone una solución accesible basada en sensores conectados a microcontroladores **ESP32/ESP8266** para medir parámetros clave como **pH**, **turbidez**, **nivel de agua** y **conductividad**, entregando telemetría en tiempo real, gráficos históricos y alertas accionables directamente en dispositivos Android.
 
-### General
+---
 
-Desarrollar una app móvil con sensores conectados a Arduino/ESP32 para monitorear la calidad del agua en tiempo real y entregar alertas accionables.
+## Definición del Problema y Objetivos
 
-### Específicos
+La falta de monitoreo continuo y accesible dificulta la detección temprana de alteraciones en procesos de almacenamiento y potabilización de agua.
 
-- Implementar sensores de pH, turbidez, nivel y conductividad.
-- Desarrollar una interfaz intuitiva.
-- Integrar recomendaciones automáticas.
-- Validar el sistema en entornos reales.
+- **Objetivo General:** Desarrollar una aplicación móvil Android integrada con sensores IoT (Arduino/ESP32) y Firebase para monitorear la calidad del agua en tiempo real y emitir alertas oportunas.
+- **Objetivos Específicos:**
+  - Integrar lecturas de pH, turbidez, nivel y conductividad mediante ESP32/ESP8266.
+  - Proveer una interfaz Material Design intuitiva para clientes y administradores.
+  - Visualizar históricos con gráficos interactivos (`MPAndroidChart`) y ubicación de sensores en mapa (`Google Maps`).
+  - Gestionar emparejamiento de dispositivos, notificaciones locales y control CRUD conectado a Firebase.
 
-## 4. ⚙️ Descripción del sistema a desarrollar
+---
 
-### 4.1 Experiencia de usuario
+## Módulos Implementados en la App
 
-La app permite:
-- Emparejar dispositivo IoT con la cuenta del usuario.
-- Visualizar mediciones actuales y tendencias.
-- Recibir avisos cuando los parámetros superan umbrales configurados.
-- Revisar históricos y obtener sugerencias de uso según calidad del agua.
+| Módulo | Clases Principales | Funcionalidad |
+| :--- | :--- | :--- |
+| **Acceso y Autenticación** | `SplashActivity`, `LoginActivity`, `ConfirmacionCorreoActivity` | Inicio animado (Lottie), autenticación con Firebase Auth y verificación de correo. |
+| **Dashboard e IoT** | `DashboardActivity`, `DispositivoActivity`, `DetalleDispositivoActivity`, `AgregarDispositivoActivity` | Listado de dispositivos vinculados, métricas en vivo y CRUD completo de sensores. |
+| **Emparejamiento ESP32** | `PairEsp32Activity` | Flujo de vinculación del microcontrolador ESP32 mediante red HTTP/Volley. |
+| **Históricos y Alertas** | `HistorialMedicionesActivity`, `NotificacionHelper`, `MedicionAdapter` | Registro histórico de mediciones y notificaciones automáticas al superar umbrales. |
+| **Suite Administrativa** | `AdminClientesActivity`, `AdminDetalleClienteActivity`, `AdminMapaSensoresActivity`, `AdminGraficoDispositivoActivity` | Gestión de clientes, mapa geolocalizado de sensores con Google Maps y gráficos comparativos con MPAndroidChart. |
 
-### 4.2 Diagrama de clases
+---
 
-![imagen](https://github.com/user-attachments/assets/d098617d-403b-46c0-8071-5dc8e108fe6a)
+## Arquitectura y Tecnologías
 
-### 4.3 Controladores
+- **Capa IoT:** Microcontroladores ESP32/ESP8266 con sensores de pH, turbidez, nivel y conductividad enviando telemetría vía Wi-Fi.
+- **Backend Cloud:** Firebase Authentication + Firebase Realtime Database.
+- **Cliente Móvil Android:** Java 11, Material Design, XML Layouts, CardView, Volley, Lottie, Google Maps SDK y MPAndroidChart.
 
-#### Usuario
+---
 
-![imagen](https://github.com/user-attachments/assets/0fbb4666-4bea-4a0b-8a40-e420aec3194d)
+## Modelado y Controladores
 
-- **listaUsuarios**: lista de usuarios
-- **verificarUsuario()**: valida credenciales
-- **agregarUsuario()**: añade nuevos usuarios
-- **getUsuarios()**: devuelve la lista
+### Diagrama de Clases
 
-#### Dispositivo
+![Diagrama de clases AquaSafe](https://github.com/user-attachments/assets/d098617d-403b-46c0-8071-5dc8e108fe6a)
 
-![imagen](https://github.com/user-attachments/assets/3fa96299-aaf3-4753-9efb-7231d41fea92)
+### Controlador de Usuario
 
-- **listaDispositivos**: contiene dispositivos
-- **obtenerDispositivos()**: muestra la lista
-- **agregarDispositivo()**: añade nuevos sensores
+![Controlador Usuario](https://github.com/user-attachments/assets/0fbb4666-4bea-4a0b-8a40-e420aec3194d)
 
-## 5. 🛠️ Arquitectura y tecnologías
+- `listaUsuarios`: colección de usuarios registrados.
+- `verificarUsuario()`: valida credenciales de acceso.
+- `agregarUsuario()`: registra nuevos usuarios.
+- `getUsuarios()`: obtiene la lista de usuarios.
 
-### General
+### Controlador de Dispositivo
 
-- **Capa IoT:** Sensores de pH, turbidez, nivel y conductividad (ESP32/ESP8266) vía Wi-Fi.
-- **Backend:** Firebase Realtime Database con reglas de seguridad.
-- **App móvil (Android):** Java, visualización de métricas, alarmas y gráficos.
+![Controlador Dispositivo](https://github.com/user-attachments/assets/3fa96299-aaf3-4753-9efb-7231d41fea92)
 
-### Tecnologías
+- `listaDispositivos`: colección de sensores vinculados.
+- `obtenerDispositivos()`: consulta y lista dispositivos.
+- `agregarDispositivo()`: registra nuevos sensores IoT.
 
-- Java (Android)
-- Firebase Realtime Database
-- XML para layouts
-- ESP32/ESP8266 (integración)
-- Arduino IDE, Android Studio
+---
 
-## 6. ✨ Funcionalidades principales
+## Prototipos y Diseño Material Design
 
-- Registro y emparejamiento de dispositivos IoT
-- Monitoreo de datos en tiempo real + históricos
-- Alertas/notificaciones según umbrales configurados
-- CRUD de dispositivos desde la app
+### Prototipos Iniciales
 
-## 7. 🧩 Prototipos
+![Prototipo inicio](https://github.com/user-attachments/assets/20e24bac-0f35-43c2-89e5-ba79d8f8828a)
+![Prototipo login](https://github.com/user-attachments/assets/78bf9a36-e5f3-41db-9ce4-742af1085cc2)
+- Pantalla de inicio y Login
 
-![imagen](https://github.com/user-attachments/assets/20e24bac-0f35-43c2-8982-0a2cf098d2f9)
-![imagen](https://github.com/user-attachments/assets/78bf9a36-e5f3-41db-9ce4-742af1085cc2)
-- Pantalla de inicio
-- Login
+![Prototipo dispositivos](https://github.com/user-attachments/assets/de36f246-1fa7-4482-82b6-ade0edb336b4)
+- Lista de dispositivos y vista de mediciones
 
-![imagen](https://github.com/user-attachments/assets/de36f246-1fa7-4482-82b6-ade0edb336b4)
-- Lista de dispositivos
-- Vista de mediciones
-
-![imagen](https://github.com/user-attachments/assets/cbd030a7-027d-4016-8650-a272cc83ead8)
+![Prototipo CRUD](https://github.com/user-attachments/assets/cbd030a7-027d-4016-8650-a272cc83ead8)
 - Agregar / Editar / Eliminar dispositivos
 
-## 8. 🖌️ Diseño en Material Design
+### Pantallas Implementadas (Material Design)
 
-### Login
-![imagen](https://github.com/user-attachments/assets/a8a5fe83-d96a-4c99-83e6-f071453cf22b)
+#### Login
+![Login Material Design](https://github.com/user-attachments/assets/a8a5fe83-d96a-4c99-83e6-f071453cf22b)
 
-### Lista de dispositivos
-![imagen](https://github.com/user-attachments/assets/20404b45-389b-43e8-a8ba-af392a676f24)
+#### Lista de Dispositivos
+![Lista de dispositivos Material Design](https://github.com/user-attachments/assets/20404b45-389b-43e8-a8ba-af392a676f24)
 
-### Mediciones simuladas
-![imagen](https://github.com/user-attachments/assets/da1b84b9-0c38-4293-9398-38ceaade8476)
-![imagen](https://github.com/user-attachments/assets/ff2456ad-8e4e-49ea-824b-14c9f3317d59)
-![imagen](https://github.com/user-attachments/assets/b0f0815c-1e8b-40e8-9407-cb1f5a46ccaa)
+#### Mediciones en Tiempo Real
+![Mediciones 1](https://github.com/user-attachments/assets/da1b84b9-0c38-4293-9398-38ceaade8476)
+![Mediciones 2](https://github.com/user-attachments/assets/ff2456ad-8e4e-49ea-824b-14c9f3317d59)
+![Mediciones 3](https://github.com/user-attachments/assets/b0f0815c-1e8b-40e8-9407-cb1f5a46ccaa)
 
-### Agregar/Editar dispositivo
-![imagen](https://github.com/user-attachments/assets/2aa8610d-6791-48c3-9db6-7f73600c48d8)
-![imagen](https://github.com/user-attachments/assets/3a54be41-af07-4215-9ba7-a3be161b8309)
-
-## 9. 🗄️ Implementación base de datos en tiempo real
-
-### Firebase Real Time Database
-
-![imagen](https://github.com/user-attachments/assets/b3cd90f5-1860-4361-b4d3-9f2e50f6d788)
-
-Se usa para:
-- Almacenar datos en tiempo real
-- CRUD de dispositivos
-- Simular/actualizar mediciones
-
-## 10. 📡 Vista esquemática Arduino
-
-![imagen](https://github.com/user-attachments/assets/7fc59d41-65ea-4f89-92d4-9e74d561e1f7)
-
-**Componentes:**
-- ESP32
-- 2x Potenciómetros de 10k
-- Sensor de pH
-- Protoboard
-- Cables jumpers
-
-## 11. 🛡️ Buenas prácticas y seguridad
-
-- **Gestión de secretos:** Mantén tokens/Firebase hosts fuera del código; usa backend o Cloud Functions, solo por HTTPS.
-- **Autenticación:** Usa Firebase Auth y reglas de seguridad que validen `uid` y permisos por dispositivo.
-- **Ciclo de vida listeners:** Registra/remueve `ValueEventListener` en `onStart/onStop`.
-- **Modelado historial:** Usa tipos fuertes (`Map<String, Medicion>`) con marca de tiempo y última lectura persistida.
-- **UX coherente:** Usa umbrales parametrizados, `DiffUtil` y fechas relativas (“hace 2 min”) en UI.
-
-## 12. 🛠️ Flujo de desarrollo y pruebas
-
-1. **Clonar y preparar entorno**
-   ```bash
-   ./gradlew clean
-   ```
-2. **Configurar Firebase:** agrega `google-services.json` y define reglas de seguridad.
-3. **Ejecuta la app:** Android Studio o `./gradlew assembleDebug`.
-4. **Pruebas sugeridas:**
-   - Emparejar un dispositivo y validar lecturas.
-   - Simular pérdida de conexión.
-   - CRUD de dispositivos y confirmar en Firebase.
-
-## 13. 💻 Requerimientos y configuración
-
-- Android Studio Hedgehog o superior
-- SDK Android 24+ y JDK 17
-- Cuenta de Firebase con Realtime Database
-- Archivo `google-services.json` en `app/` (no versionado)
-- Variables sensibles fuera del repo (Gradle local o CI secrets)
-
-**Pasos:**
-1. Crear proyecto en Firebase y habilitar Realtime Database.
-2. Descargar `google-services.json` y ubicarlo en `app/`.
-3. Ajusta `applicationId` en `app/build.gradle` si aplica.
-4. Sincroniza y ejecuta en dispositivo físico/emulador.
-
-## 14. 🗺️ Roadmap sugerido
-
-- Migrar autenticación a Firebase Auth con roles y reglas avanzadas
-- Gráficos con eje temporal y almacenamiento histórico consolidado
-- Notificaciones push para alertas críticas
-- Pruebas instrumentadas: login, emparejamiento, métricas
-- Scripts para provisión IoT (firmware + Wi-Fi provisioning)
+#### Agregar / Editar Dispositivo
+![Agregar dispositivo](https://github.com/user-attachments/assets/2aa8610d-6791-48c3-9db6-7f73600c48d8)
+![Editar dispositivo](https://github.com/user-attachments/assets/3a54be41-af07-4215-9ba7-a3be161b8309)
 
 ---
 
-## 15. 👨‍💻 Autor
+## Base de Datos en Tiempo Real y Hardware IoT
 
-Benjamin Abraham Diego Arriagada Achavar  
-Jorge Andre Castro Arteaga
+### Firebase Realtime Database
+
+![Firebase Realtime Database](https://github.com/user-attachments/assets/b3cd90f5-1860-4361-b4d3-9f2e50f6d788)
+
+Estructura utilizada para almacenar usuarios, dispositivos, coordenadas GPS, mediciones en vivo e históricos por sensor.
+
+### Vista Esquemática Arduino / ESP32
+
+![Vista esquemática Arduino ESP32](https://github.com/user-attachments/assets/7fc59d41-65ea-4f89-92d4-9e74d561e1f7)
+
+**Componentes:** ESP32 · 2x Potenciómetros 10k · Sensor de pH · Protoboard · Cables jumpers.
+
+---
+
+## Estructura del Proyecto
+
+```text
+AquaSafe-INACAP/
+├── app/
+│   ├── src/main/
+│   │   ├── java/com/example/aquasafe/   # Activities, Adapters, Controllers y Modelos
+│   │   ├── res/                         # Layouts XML, drawables, animaciones y menús
+│   │   └── AndroidManifest.xml          # Permisos y placeholder seguro ${MAPS_API_KEY}
+│   ├── build.gradle.kts                 # Dependencias y lectura de MAPS_API_KEY desde local.properties
+│   └── google-services.json.example     # Plantilla de configuración Firebase (no versionar la real)
+├── gradle/                              # Gradle Wrapper & Version Catalog
+├── local.properties.example             # Plantilla de rutas SDK y clave de Google Maps
+├── build.gradle.kts
+├── settings.gradle.kts
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Configuración Segura y Ejecución
+
+### Requisitos
+- **Android Studio Hedgehog** o superior
+- **Android SDK 24–34** y **JDK 11 / 17**
+- Proyecto en **Firebase** (Authentication + Realtime Database) y clave de **Google Maps Android SDK**
+
+### Pasos de Configuración Local
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/benjamin-achavar/AquaSafe-INACAP.git
+   cd AquaSafe-INACAP
+   ```
+
+2. **Configurar variables locales y Google Maps API Key:**
+   ```bash
+   cp local.properties.example local.properties
+   ```
+   Edita `local.properties` con la ruta de tu Android SDK y tu clave `MAPS_API_KEY`.
+
+3. **Configurar Firebase:**
+   Descarga tu `google-services.json` real desde la consola de Firebase (puedes usar `app/google-services.json.example` como referencia) y guárdalo en `app/google-services.json` (archivo ignorado por Git).
+
+4. **Compilar y ejecutar:**
+   ```bash
+   ./gradlew clean assembleDebug
+   ```
+   O abre el proyecto directamente en Android Studio y ejecútalo en un emulador o dispositivo físico.
+
+---
+
+## Buenas Prácticas y Roadmap
+
+- **Seguridad:** Credenciales de Firebase y Google Maps externalizadas fuera del repositorio; gestión de ciclo de vida de `ValueEventListener` en `onStart`/`onStop`.
+- **Próximas mejoras sugeridas:**
+  - Reglas de seguridad granulares en Firebase por `uid` y rol administrador/cliente.
+  - Notificaciones push mediante Firebase Cloud Messaging (FCM) para alertas críticas en segundo plano.
+  - Pruebas instrumentadas automatizadas para flujos de login, emparejamiento ESP32 y lectura de gráficos.
+
+---
+
+## Autores y Licencia
+
+- **Benjamín Abraham Diego Arriagada Achavar** — [@benjamin-achavar](https://github.com/benjamin-achavar)
+- **Jorge André Castro Arteaga**
+
+Distribuido bajo la licencia **MIT** ([LICENSE](./LICENSE)).
