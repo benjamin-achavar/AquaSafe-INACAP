@@ -97,32 +97,35 @@ La falta de monitoreo continuo y accesible dificulta la detección temprana de a
 
 ### Prototipos Iniciales
 
-![Prototipo inicio](https://github.com/user-attachments/assets/20e24bac-0f35-43c2-89e5-ba79d8f8828a)
-![Prototipo login](https://github.com/user-attachments/assets/78bf9a36-e5f3-41db-9ce4-742af1085cc2)
-- Pantalla de inicio y Login
-
-![Prototipo dispositivos](https://github.com/user-attachments/assets/de36f246-1fa7-4482-82b6-ade0edb336b4)
-- Lista de dispositivos y vista de mediciones
-
-![Prototipo CRUD](https://github.com/user-attachments/assets/cbd030a7-027d-4016-8650-a272cc83ead8)
-- Agregar / Editar / Eliminar dispositivos
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/78bf9a36-e5f3-41db-9ce4-742af1085cc2" width="230" alt="Prototipo Login" />
+  <img src="https://github.com/user-attachments/assets/de36f246-1fa7-4482-82b6-ade0edb336b4" width="230" alt="Prototipo Dispositivos y Mediciones" />
+  <img src="https://github.com/user-attachments/assets/cbd030a7-027d-4016-8650-a272cc83ead8" width="230" alt="Prototipo CRUD Dispositivos" />
+</p>
+<p align="center">
+  <em>Login · Lista de dispositivos y mediciones · Agregar, editar y eliminar dispositivos</em>
+</p>
 
 ### Pantallas Implementadas (Material Design)
 
-#### Login
-![Login Material Design](https://github.com/user-attachments/assets/a8a5fe83-d96a-4c99-83e6-f071453cf22b)
-
-#### Lista de Dispositivos
-![Lista de dispositivos Material Design](https://github.com/user-attachments/assets/20404b45-389b-43e8-a8ba-af392a676f24)
+#### Acceso y Lista de Dispositivos
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a8a5fe83-d96a-4c99-83e6-f071453cf22b" width="240" alt="Login Material Design" />
+  <img src="https://github.com/user-attachments/assets/20404b45-389b-43e8-a8ba-af392a676f24" width="240" alt="Lista de dispositivos Material Design" />
+</p>
 
 #### Mediciones en Tiempo Real
-![Mediciones 1](https://github.com/user-attachments/assets/da1b84b9-0c38-4293-9398-38ceaade8476)
-![Mediciones 2](https://github.com/user-attachments/assets/ff2456ad-8e4e-49ea-824b-14c9f3317d59)
-![Mediciones 3](https://github.com/user-attachments/assets/b0f0815c-1e8b-40e8-9407-cb1f5a46ccaa)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/da1b84b9-0c38-4293-9398-38ceaade8476" width="220" alt="Mediciones 1" />
+  <img src="https://github.com/user-attachments/assets/ff2456ad-8e4e-49ea-824b-14c9f3317d59" width="220" alt="Mediciones 2" />
+  <img src="https://github.com/user-attachments/assets/b0f0815c-1e8b-40e8-9407-cb1f5a46ccaa" width="220" alt="Mediciones 3" />
+</p>
 
-#### Agregar / Editar Dispositivo
-![Agregar dispositivo](https://github.com/user-attachments/assets/2aa8610d-6791-48c3-9db6-7f73600c48d8)
-![Editar dispositivo](https://github.com/user-attachments/assets/3a54be41-af07-4215-9ba7-a3be161b8309)
+#### Agregar y Editar Dispositivos
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2aa8610d-6791-48c3-9db6-7f73600c48d8" width="240" alt="Agregar dispositivo" />
+  <img src="https://github.com/user-attachments/assets/3a54be41-af07-4215-9ba7-a3be161b8309" width="240" alt="Editar dispositivo" />
+</p>
 
 ---
 
